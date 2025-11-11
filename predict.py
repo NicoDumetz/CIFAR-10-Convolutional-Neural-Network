@@ -32,8 +32,9 @@ def predict_image(image_path, model_path="cnn_cifar10.pth"):
     print(f"Classe prédite : {classes[predicted.item()]}") # import array from load_datasets
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage : python3 predict.py <path_image>")
+    if len(sys.argv) < 3:
+        print("Usage : python3 predict.py <path_image> <model.pth>")
         sys.exit(1)
     image_path = sys.argv[1]
-    predict_image(image_path)
+    model_path = sys.argv[2]
+    predict_image(image_path, model_path)
